@@ -197,7 +197,8 @@ read from the secret's `user` key.
 
 | Name | Default | Description |
 |---|---|---|
-| `mariadb.image` | `"mariadb:11"` | MariaDB image (ignored when external) |
+| `mariadb.image` | `"mariadb:12"` | MariaDB image (ignored when external) |
+| `mariadb.autoUpgrade` | `true` | Run `mariadb-upgrade` automatically on startup after a major upgrade (ignored when external) |
 | `mariadb.external.enabled` | `false` | Use an external MariaDB instance |
 | `mariadb.external.host` | `""` | External MariaDB hostname |
 | `mariadb.external.port` | `3306` | External MariaDB port |
@@ -292,7 +293,7 @@ yt-dlp PO-token extraction for age-restricted content.
 | `potProvider.enabled` | `true` | Deploy the POT provider deployment + service |
 | `potProvider.replicas` | `1` | Number of provider pods |
 | `potProvider.image.repository` | `"brainicism/bgutil-ytdlp-pot-provider"` | Provider image |
-| `potProvider.image.tag` | `"1.3.1"` | Provider image tag |
+| `potProvider.image.tag` | `"2.0.2"` | Provider image tag |
 | `potProvider.image.pullPolicy` | `IfNotPresent` | Image pull policy |
 | `potProvider.port` | `4416` | HTTP port (service + container) |
 | `potProvider.terminationGracePeriodSeconds` | `5` | Pod termination grace period (the provider doesn't exit gracefully on SIGTERM, so a short value avoids the default 30s hang) |

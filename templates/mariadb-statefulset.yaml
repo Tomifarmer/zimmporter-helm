@@ -32,6 +32,8 @@ spec:
             allowPrivilegeEscalation: false
             capabilities:
               drop: [ALL]
+              # The MariaDB entrypoint stops its temporary upgrade server with kill.
+              add: [KILL]
             seccompProfile:
               type: RuntimeDefault
           ports:
@@ -58,6 +60,10 @@ spec:
                 secretKeyRef:
                   name: {{ include "zimmporter.databaseSecretName" . }}
                   key: {{ .Values.database.existingSecretKeyMapping.password }}
+            {{- if .Values.mariadb.autoUpgrade }}
+            - name: MARIADB_AUTO_UPGRADE
+              value: "1"
+            {{- end }}
           {{- with .Values.global.extraEnv }}
             {{- toYaml . | nindent 12 }}
           {{- end }}

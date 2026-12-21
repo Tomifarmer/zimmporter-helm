@@ -176,6 +176,8 @@ navidrome:
 # ── MariaDB ─────────────────────────────────────────────────────────
 mariadb:
   image: mariadb:12
+  # Run mariadb-upgrade automatically on startup after a major MariaDB upgrade.
+  autoUpgrade: true
   external:
     enabled: false
     host: ""

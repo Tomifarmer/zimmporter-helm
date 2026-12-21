@@ -198,6 +198,7 @@ read from the secret's `user` key.
 | Name | Default | Description |
 |---|---|---|
 | `mariadb.image` | `"mariadb:12"` | MariaDB image (ignored when external) |
+| `mariadb.autoUpgrade` | `true` | Run `mariadb-upgrade` automatically on startup after a major upgrade (ignored when external) |
 | `mariadb.external.enabled` | `false` | Use an external MariaDB instance |
 | `mariadb.external.host` | `""` | External MariaDB hostname |
 | `mariadb.external.port` | `3306` | External MariaDB port |
